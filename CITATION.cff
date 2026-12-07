@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+type: software
+title: "dsh-omni-find"
+version: "1.1.3"
+date-released: "2026-12-07"
+license: "MIT"
+repository-code: "https://github.com/yangdw2024/dsh-omni-find"
+url: "https://github.com/yangdw2024/dsh-omni-find"
+authors:
+  - family-names: "Yang"
+    given-names: "dw"
+    orcid: "https://orcid.org/0009-0006-6247-4924"
+abstract: "Omni-platform, non-destructive Ctrl+F Spotlight search plugin for DeepSeek Harness (plus userscript and Chrome/Edge MV3 extension)"
+keywords:
+  - "chrome-extension"
+  - "cordis-plugin"
+  - "ctrl-f"
+  - "deepseek-harness"
+  - "dsh-plugin"
+  - "userscript"

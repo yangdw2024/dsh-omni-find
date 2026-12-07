@@ -1,5 +1,7 @@
 # dsh-omni-find
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932692.svg)](https://doi.org/10.5281/zenodo.24932692)
+
 Omni-platform, non-destructive `Ctrl+F` (`Cmd+F` on macOS) Spotlight search for **DeepSeek Harness (DSH)** — plus a zero-dependency cross-platform userscript and Chrome/Edge MV3 browser extension for Codex Web, Antigravity, ChatGPT, Claude, DeepSeek Web, and more.
 
 专为 **DeepSeek Harness (DSH)** 打造的全能无损会话内 `Ctrl+F` 检索插件，同时内置零依赖跨平台油猴脚本与 Chrome / Edge MV3 浏览器扩展，一套核心引擎通吃多个 AI 对话端。

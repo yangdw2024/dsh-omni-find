@@ -179,7 +179,8 @@ function findMatchesInText(text, regex, maxRemaining = 2000, deadlineMs = Infini
     }
     const len = match[0].length;
     if (len === 0) {
-      regex.lastIndex += 1;
+      const cp = text.codePointAt(regex.lastIndex);
+      regex.lastIndex += cp !== undefined && cp > 0xffff ? 2 : 1;
       if (regex.lastIndex > text.length) break;
       continue;
     }

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const coreDir = path.join(rootDir, 'core');
+const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
 
 const CORE_FILES = [
   'search-engine.js',
@@ -229,7 +230,7 @@ function buildUserscript(coreBlock) {
 // @name         dsh-omni-find — Universal Ctrl+F for AI Chats
 // @name:zh-CN   dsh-omni-find — AI 对话通用 Ctrl+F 检索增强
 // @namespace    https://github.com/yangdw2024/dsh-omni-find
-// @version      1.1.2
+// @version      ${pkg.version}
 // @description  Non-destructive Ctrl+F search with regex, whole word, smart chat scope, expandable context list, live streaming sync, and minimap markers for DeepSeek Harness, Codex, Antigravity, ChatGPT, Claude, and more.
 // @description:zh-CN 无损高亮的 AI 会话 Ctrl+F 查找增强：支持大小写/整词/正则、会话与全页作用域切换、上下文命中列表、流式输出自动同步与右侧进度刻度条。
 // @match        https://chatgpt.com/*
@@ -296,6 +297,11 @@ writeFileEnsureDir(dshClientPath, buildDshClient(coreBlock));
 writeFileEnsureDir(userscriptPath, buildUserscript(coreBlock));
 writeFileEnsureDir(extensionContentPath, buildExtensionContent(coreBlock));
 
+
+const manifestPath = path.join(rootDir, 'adapters', 'browser-extension', 'manifest.json');
+const manifestJson = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+manifestJson.version = pkg.version;
+writeFileEnsureDir(manifestPath, `${JSON.stringify(manifestJson, null, 2)}\n`);
 console.log('Built bundles successfully:');
 console.log(' -', path.relative(rootDir, dshClientPath));
 console.log(' -', path.relative(rootDir, userscriptPath));

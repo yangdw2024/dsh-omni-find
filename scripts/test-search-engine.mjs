@@ -118,4 +118,23 @@ import {
   assert.ok(regIdx > 0 && activeIdx > regIdx, 'shortcutsActive = true must run AFTER shortcuts.register succeeds');
 }
 
+
+// 11. v1.1.4 regressions: multi-target version sync (package.json, CITATION.cff, MV3 manifest.json, userscript) & UTF-16 surrogate pair zero-length regex
+{
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.resolve('adapters/browser-extension/manifest.json'), 'utf8'));
+  const userscript = fs.readFileSync(path.resolve('adapters/userscript/dsh-omni-find.user.js'), 'utf8');
+  const cff = fs.readFileSync(path.resolve('CITATION.cff'), 'utf8');
+  assert.equal(manifest.version, pkg.version, 'MV3 manifest.json version must match package.json');
+  assert.match(userscript, new RegExp(`@version\\s+${pkg.version.replace(/\./g, '\\.')}`), 'Userscript @version must match package.json');
+  assert.match(cff, new RegExp(`version:\\s*"${pkg.version.replace(/\./g, '\\.')}"`), 'CITATION.cff version must match package.json');
+
+  const astralText = '🧪Test🚀Search';
+  const { regex } = compilePattern('(?=.)', { regex: true });
+  const { hits } = findMatchesInText(astralText, regex, 50);
+  assert.equal(hits.length, 0, 'Zero-length lookahead must advance cleanly across UTF-16 surrogate pairs without hanging');
+}
+
 console.log('All search-engine unit tests passed!');

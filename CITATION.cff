@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software in your research, please cite it as below."
 type: software
 title: "dsh-omni-find"
-version: "1.1.3"
-date-released: "2026-12-07"
+version: "1.1.4"
+date-released: "2026-12-08"
 license: "MIT"
 repository-code: "https://github.com/yangdw2024/dsh-omni-find"
 url: "https://github.com/yangdw2024/dsh-omni-find"
